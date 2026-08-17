@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Work Schedule Planner</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #fdf7fd; color: #1c1b1e; }
+@media (prefers-color-scheme: dark) { body { background: #141218; color: #e6e0e9; }
+  a { color: #c9b8f5; } th { background: #241f2b; } td, th { border-color: #3a3444; }
+  .lang a { background: #241f2b; } hr { border-color: #3a3444; } }
+main { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 1.6em; line-height: 1.3; } h2 { font-size: 1.25em; margin-top: 1.6em; }
+a { color: #5b3fa8; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; display: block; overflow-x: auto; }
+td, th { border: 1px solid #d7cede; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f3ecf7; }
+code { background: rgba(120,100,160,.14); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+hr { border: 0; border-top: 1px solid #d7cede; margin: 40px 0; }
+.lang { margin: 0 0 8px; font-size: .95em; }
+.lang a { text-decoration: none; padding: 4px 10px; border-radius: 999px; background: #f3ecf7; margin-right: 6px; display: inline-block; }
+</style>
+</head>
+<body>
+<main>
+<nav class="lang"><a href="#en">English</a> <a href="#ru">Русский</a> <a href="index.html">← Work Schedule Planner</a></nav>
+<section id="en">
+<h1>Privacy Policy — Work Schedule Planner</h1>
+<p>Last updated: 2026-08-17 (Technical review: 2026-08-14; published with the real support contact on 2026-08-17.)</p>
+<h2>Which build this applies to</h2>
+<p>Since 2026-08-14 the two storefront builds differ in one way that matters here, so the difference is stated first rather than in a footnote.</p>
+<table><thead><tr><th></th><th>Google Play build</th><th>RuStore build</th></tr></thead><tbody><tr><td>Firebase Crashlytics</td><td>yes, in release builds</td><td><strong>not present at all</strong></td></tr><tr><td><code>android.permission.INTERNET</code></td><td>requested (by the Firebase SDK)</td><td><strong>not requested</strong></td></tr><tr><td>Data sent off the device without your action</td><td>crash diagnostics</td><td><strong>none</strong></td></tr></tbody></table>
+<p>The RuStore build does not contain the Firebase SDK — not disabled, not opted out of, absent. Without <code>INTERNET</code> it cannot open a network connection even if some future code tried to. This is enforced by a build gate (<code>verifyRustoreReleaseOffline</code>) that reads the packaged artifact and refuses to produce a release in which any Firebase class, endpoint, or the <code>INTERNET</code> permission appears.</p>
+<p>Everything below that mentions Firebase Crashlytics therefore describes <strong>the Google Play build only</strong>.</p>
+<h2>Overview</h2>
+<p>Work Schedule Planner is a local-first shift scheduling app. Your work schedule, notes, preferences, and related planning data are stored on your device. The Google Play build also uses Firebase Crashlytics in Android release builds to receive technical crash diagnostics that help improve app stability; the RuStore build has no crash reporting and no network access.</p>
+<h2>Data we handle</h2>
+<h3>Data stored on your device</h3>
+<p>The app stores the following data locally on your device:</p>
+<ul><li>shift schedules;</li><li>custom shift types;</li><li>repeating patterns;</li><li>day notes;</li><li>display preferences;</li><li>reminder settings;</li><li>standard and personal day-off settings.</li></ul>
+<p>This local app data is stored in the app's private storage.</p>
+<h3>Data sent off the device</h3>
+<p><strong>RuStore build: nothing.</strong> It contains no networking code and no SDK that could transmit anything, and it does not hold the <code>INTERNET</code> permission. Skip to "Optional user-initiated actions" — those are the only ways data leaves the device, and each of them requires you to start it.</p>
+<p><strong>Google Play build:</strong> the Android release build uses Firebase Crashlytics to send technical crash diagnostics to Google Firebase when the app crashes or when a non-fatal error is explicitly recorded by the app.</p>
+<p>This may include:</p>
+<ul><li>crash stack traces;</li><li>relevant app state at the time of the crash;</li><li>technical device metadata related to the crash;</li><li>Crashlytics installation identifiers required by the Firebase SDK.</li></ul>
+<p>The app does not use account login, profile sync, or cloud schedule storage.</p>
+<h2>Optional user-initiated actions</h2>
+<p>Some data leaves the app only when you explicitly choose to use a feature:</p>
+<ul><li>Calendar export: writes selected shifts into the device's system calendar.</li><li>Backup export or share: creates a JSON backup file that you choose where to save or share.</li><li>Report sharing: creates a text, image, or PDF output that you choose where to share.</li></ul>
+<p>These actions are initiated by you. The app does not silently upload your schedule data to our own servers.</p>
+<h2>Third-party services</h2>
+<h3>Firebase Crashlytics — Google Play build only</h3>
+<p>Used in Android release builds for crash reporting and crash diagnostics.</p>
+<ul><li>Provider: Google Firebase</li><li>Purpose: app stability and crash investigation</li><li>Present in: the Google Play build. <strong>Not present in the RuStore build.</strong></li><li>Public documentation:</li></ul>
+<p>- <a href="https://firebase.google.com/docs/android/play-data-disclosure">https://firebase.google.com/docs/android/play-data-disclosure</a> - <a href="https://firebase.google.com/support/privacy/">https://firebase.google.com/support/privacy/</a></p>
+<h3>Third-party services in the RuStore build</h3>
+<p>There are none. The app uses no analytics, no advertising, no crash reporting, no attribution, and no cloud storage of any kind, and it opens no network connections.</p>
+<h3>Advertising and purchases</h3>
+<p>The first public release includes no advertising or billing SDKs, does not show ads, and does not offer purchases. Both storefront release dependency graphs and merged manifests were verified on 2026-07-19; the package 17 source/dependency declarations were reviewed again on 2026-07-23. The final release candidate must repeat the artifact-level check before publication. If monetization is enabled in a future release, this policy and the Google Play Data Safety form must be reviewed before publication.</p>
+<h2>Permissions</h2>
+<p>The app may request the following Android permissions when you use the related feature:</p>
+<table><thead><tr><th>Permission</th><th>Purpose</th></tr></thead><tbody><tr><td><code>POST_NOTIFICATIONS</code></td><td>To show reminder notifications</td></tr><tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>To schedule precise shift reminders</td></tr><tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>To restore reminders after reboot, time change, or app update</td></tr><tr><td><code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code></td><td>To export shifts into the system calendar</td></tr></tbody></table>
+<p>The app requests runtime permissions only when the related feature is used.</p>
+<p>The Google Play build additionally holds <code>INTERNET</code>, which the Firebase SDK adds to the manifest. It is an install-time permission, so it is not shown as a prompt. The RuStore build does not hold it.</p>
+<h2>Data retention and deletion</h2>
+<h3>Local app data</h3>
+<p>Your local schedule data remains on your device until you:</p>
+<ul><li>delete it inside the app;</li><li>clear the app's storage in Android settings; or</li><li>uninstall the app.</li></ul>
+<h3>Crash diagnostics</h3>
+<p>Google Play build: crash diagnostics sent to Firebase Crashlytics are retained and processed according to Google's Firebase service practices and retention controls.</p>
+<p>RuStore build: no crash diagnostics are collected or sent, so there is nothing to retain or delete.</p>
+<p>Because the app does not provide accounts or cloud schedule storage, there is no server-side account record for you to delete.</p>
+<h2>Security practices</h2>
+<ul><li>Local schedule data is stored in the app's private storage area.</li><li>Backup, sharing, and calendar export happen only when you trigger them.</li><li>Google Play build: Firebase states that collected Firebase SDK data is encrypted in transit using HTTPS.</li><li>RuStore build: there is no transit to secure — the build has no network permission.</li></ul>
+<h2>Children's privacy</h2>
+<p>The app is not directed to children under 13 and is not designed to knowingly collect children's personal data.</p>
+<h2>Changes to this policy</h2>
+<p>We may update this Privacy Policy when the app's data practices change. The current version is identified by the "Last updated" date above.</p>
+<h2>Contact</h2>
+<p>For privacy questions or deletion requests related to app-controlled data handling: workscheduleplanner@outlook.com</p>
+</section>
+<hr>
+<section id="ru" lang="ru">
+<h1>Политика конфиденциальности — Work Schedule Planner</h1>
+<p>Дата обновления: 2026-08-17</p>
+<h2>К какой сборке это относится</h2>
+<p>С 2026-08-14 две витринные сборки различаются в одном отношении, важном для этой политики, поэтому различие названо в начале, а не в сноске.</p>
+<table><thead><tr><th></th><th>Сборка Google Play</th><th>Сборка RuStore</th></tr></thead><tbody><tr><td>Firebase Crashlytics</td><td>да, в release-сборках</td><td><strong>отсутствует полностью</strong></td></tr><tr><td>Разрешение <code>android.permission.INTERNET</code></td><td>запрашивается (SDK Firebase)</td><td><strong>не запрашивается</strong></td></tr><tr><td>Данные, покидающие устройство без вашего действия</td><td>диагностика сбоев</td><td><strong>никакие</strong></td></tr></tbody></table>
+<p>Сборка для RuStore не содержит SDK Firebase — он не отключён и не «выключен настройкой», его там нет. Без разрешения <code>INTERNET</code> сборка не может открыть сетевое соединение, даже если бы какой-то будущий код попытался. Это обеспечивается сборочным гейтом (<code>verifyRustoreReleaseOffline</code>), который читает собранный артефакт и отказывается выпускать релиз, в котором появляется любой класс Firebase, сетевой адрес или разрешение <code>INTERNET</code>.</p>
+<p>Всё, что ниже сказано о Firebase Crashlytics, относится <strong>только к сборке Google Play</strong>.</p>
+<h2>Кратко</h2>
+<p>Work Schedule Planner — планировщик смен, хранящий данные локально. Ваш график, заметки, настройки и связанные данные планирования хранятся на вашем устройстве. Сборка Google Play дополнительно использует Firebase Crashlytics в release-сборках Android для получения технической диагностики сбоев, которая помогает улучшать стабильность приложения; сборка RuStore не содержит отчётности о сбоях и не имеет доступа к сети.</p>
+<h2>Какие данные мы обрабатываем</h2>
+<h3>Данные, хранящиеся на устройстве</h3>
+<p>Приложение хранит локально на вашем устройстве:</p>
+<ul><li>графики смен;</li><li>пользовательские типы смен;</li><li>повторяющиеся циклы;</li><li>заметки к дням;</li><li>настройки отображения;</li><li>настройки напоминаний;</li><li>стандартные и личные выходные.</li></ul>
+<p>Эти данные хранятся в закрытом хранилище приложения.</p>
+<h3>Данные, покидающие устройство</h3>
+<p><strong>Сборка RuStore: никакие.</strong> В ней нет сетевого кода и нет SDK, способного что-либо передать, и у неё нет разрешения <code>INTERNET</code>. Переходите к разделу «Действия по вашей инициативе» — это единственные способы, которыми данные покидают устройство, и каждый из них запускаете вы.</p>
+<p><strong>Сборка Google Play:</strong> release-сборка Android использует Firebase Crashlytics для отправки технической диагностики в Google Firebase при сбое приложения или при явной записи нефатальной ошибки приложением.</p>
+<p>Это может включать:</p>
+<ul><li>трассировки стека сбоя;</li><li>относящееся к сбою состояние приложения;</li><li>технические метаданные устройства, связанные со сбоем;</li><li>установочные идентификаторы Crashlytics, требуемые SDK Firebase.</li></ul>
+<p>Приложение не использует вход в учётную запись, синхронизацию профиля и облачное хранение графика.</p>
+<h2>Действия по вашей инициативе</h2>
+<p>Некоторые данные покидают приложение только тогда, когда вы явно используете функцию:</p>
+<ul><li>Экспорт в календарь: записывает выбранные смены в системный календарь устройства.</li><li>Экспорт или отправка резервной копии: создаёт JSON-файл, место сохранения или отправки которого выбираете вы.</li><li>Отправка отчёта: создаёт текст, изображение или PDF, получателя которых выбираете вы.</li></ul>
+<p>Эти действия инициируете вы. Приложение не выгружает ваш график на наши серверы — их не существует.</p>
+<h2>Сторонние сервисы</h2>
+<h3>Firebase Crashlytics — только сборка Google Play</h3>
+<p>Используется в release-сборках Android для отчётов о сбоях и их диагностики.</p>
+<ul><li>Поставщик: Google Firebase</li><li>Назначение: стабильность приложения и расследование сбоев</li><li>Присутствует: в сборке Google Play. <strong>В сборке RuStore отсутствует.</strong></li><li>Публичная документация:</li></ul>
+<p>- <a href="https://firebase.google.com/docs/android/play-data-disclosure">https://firebase.google.com/docs/android/play-data-disclosure</a> - <a href="https://firebase.google.com/support/privacy/">https://firebase.google.com/support/privacy/</a></p>
+<h3>Сторонние сервисы в сборке RuStore</h3>
+<p>Их нет. Приложение не использует аналитику, рекламу, отчётность о сбоях, атрибуцию и какое-либо облачное хранение и не открывает сетевых соединений.</p>
+<h3>Реклама и покупки</h3>
+<p>Первый публичный выпуск не содержит рекламных и платёжных SDK, не показывает рекламу и не предлагает покупок. Если в будущем выпуске появится монетизация, эта политика и форма Google Play Data Safety будут пересмотрены до публикации.</p>
+<h2>Разрешения</h2>
+<p>Приложение может запрашивать следующие разрешения Android при использовании соответствующей функции:</p>
+<table><thead><tr><th>Разрешение</th><th>Назначение</th></tr></thead><tbody><tr><td><code>POST_NOTIFICATIONS</code></td><td>Показывать напоминания</td></tr><tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Планировать точные напоминания о сменах</td></tr><tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Восстанавливать напоминания после перезагрузки, смены времени или обновления приложения</td></tr><tr><td><code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code></td><td>Экспортировать смены в системный календарь</td></tr></tbody></table>
+<p>Runtime-разрешения запрашиваются только при использовании соответствующей функции.</p>
+<p>Сборка Google Play дополнительно имеет разрешение <code>INTERNET</code>, которое добавляет в манифест SDK Firebase. Это разрешение времени установки, поэтому оно не показывается как запрос. Сборка RuStore его не имеет.</p>
+<h2>Хранение и удаление данных</h2>
+<h3>Локальные данные приложения</h3>
+<p>Ваши локальные данные остаются на устройстве, пока вы:</p>
+<ul><li>не удалите их внутри приложения;</li><li>не очистите хранилище приложения в настройках Android; или</li><li>не удалите приложение.</li></ul>
+<h3>Диагностика сбоев</h3>
+<p>Сборка Google Play: диагностика, отправленная в Firebase Crashlytics, хранится и обрабатывается в соответствии с практиками и настройками хранения сервиса Google Firebase.</p>
+<p>Сборка RuStore: диагностика сбоев не собирается и не отправляется, поэтому хранить и удалять нечего.</p>
+<p>Поскольку в приложении нет учётных записей и облачного хранения графика, серверной записи, которую можно было бы удалить, не существует.</p>
+<h2>Безопасность</h2>
+<ul><li>Локальные данные хранятся в закрытом хранилище приложения.</li><li>Резервные копии, отправка и экспорт в календарь происходят только по вашей команде.</li><li>Сборка Google Play: по заявлению Firebase, собираемые SDK данные шифруются при передаче по HTTPS.</li><li>Сборка RuStore: защищать передачу не требуется — у сборки нет сетевого разрешения.</li></ul>
+<h2>Конфиденциальность детей</h2>
+<p>Приложение не адресовано детям младше 13 лет и не предназначено для сознательного сбора их персональных данных.</p>
+<h2>Изменения политики</h2>
+<p>Мы можем обновлять эту политику при изменении практик обработки данных. Актуальная версия определяется датой обновления выше.</p>
+<h2>Контакт</h2>
+<p>По вопросам конфиденциальности и запросам на удаление данных, находящихся под управлением приложения: workscheduleplanner@outlook.com</p>
+</section>
+</main>
+</body>
+</html>
