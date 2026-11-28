@@ -28,129 +28,363 @@ hr { border: 0; border-top: 1px solid #d7cede; margin: 40px 0; }
 <main>
 <nav class="lang"><a href="#en">English</a> <a href="#ru">Русский</a> <a href="index.html">← Work Schedule Planner</a></nav>
 <section id="en">
-<h1>Privacy Policy — Work Schedule Planner</h1>
-<p>Last updated: 2026-08-17 (Technical review: 2026-08-14; published with the real support contact on 2026-08-17.)</p>
-<h2>Which build this applies to</h2>
-<p>Since 2026-08-14 the two storefront builds differ in one way that matters here, so the difference is stated first rather than in a footnote.</p>
-<table><thead><tr><th></th><th>Google Play build</th><th>RuStore build</th></tr></thead><tbody><tr><td>Firebase Crashlytics</td><td>yes, in release builds</td><td><strong>not present at all</strong></td></tr><tr><td><code>android.permission.INTERNET</code></td><td>requested (by the Firebase SDK)</td><td><strong>not requested</strong></td></tr><tr><td>Data sent off the device without your action</td><td>crash diagnostics</td><td><strong>none</strong></td></tr></tbody></table>
-<p>The RuStore build does not contain the Firebase SDK — not disabled, not opted out of, absent. Without <code>INTERNET</code> it cannot open a network connection even if some future code tried to. This is enforced by a build gate (<code>verifyRustoreReleaseOffline</code>) that reads the packaged artifact and refuses to produce a release in which any Firebase class, endpoint, or the <code>INTERNET</code> permission appears.</p>
-<p>Everything below that mentions Firebase Crashlytics therefore describes <strong>the Google Play build only</strong>.</p>
-<h2>Overview</h2>
-<p>Work Schedule Planner is a local-first shift scheduling app. Your work schedule, notes, preferences, and related planning data are stored on your device. The Google Play build also uses Firebase Crashlytics in Android release builds to receive technical crash diagnostics that help improve app stability; the RuStore build has no crash reporting and no network access.</p>
-<h2>Data we handle</h2>
-<h3>Data stored on your device</h3>
+<h1 id="privacy-policy-work-schedule-planner">Privacy Policy — Work Schedule Planner</h1>
+<p>Last updated: 2026-11-28</p>
+<p>This policy describes the app from version 1.1.0. The RuStore 1.1.0 build offers a Pro subscription through RuStore Pay.</p>
+<h2 id="which-build-this-applies-to">Which build this applies to</h2>
+<p>Both storefront builds store planning data locally; their diagnostic and store integrations differ.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Google Play build</th>
+<th>RuStore SDK-enabled build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firebase Crashlytics</td>
+<td>present in release builds</td>
+<td>absent</td>
+</tr>
+<tr>
+<td>Tracer</td>
+<td>absent</td>
+<td>crash, ANR and session diagnostics in configured release builds</td>
+</tr>
+<tr>
+<td>RuStore Review / Updates SDKs</td>
+<td>absent</td>
+<td>present, including transitive metrics/analytics modules</td>
+</tr>
+<tr>
+<td>RuStore Pay</td>
+<td>absent</td>
+<td>Pro subscription purchase and verification</td>
+</tr>
+<tr>
+<td><code>android.permission.INTERNET</code></td>
+<td>requested</td>
+<td>requested</td>
+</tr>
+</tbody>
+</table>
+<p>Scheduling, notes and reminders work offline. Purchasing a subscription and verifying Pro access may require a connection to RuStore.</p>
+<h2 id="overview">Overview</h2>
+<p>Work Schedule Planner stores your shifts, notes, preferences and related planning data on your device. The Google Play build uses Firebase Crashlytics for diagnostics, and the RuStore build uses Tracer. The RuStore build uses store services for reviews, updates and the Pro subscription. The app has no account system or cloud schedule storage of its own.</p>
+<h2 id="data-we-handle">Data we handle</h2>
+<h3 id="data-stored-on-your-device">Data stored on your device</h3>
 <p>The app stores the following data locally on your device:</p>
-<ul><li>shift schedules;</li><li>custom shift types;</li><li>repeating patterns;</li><li>day notes;</li><li>display preferences;</li><li>reminder settings;</li><li>standard and personal day-off settings.</li></ul>
+<ul>
+<li>shift schedules;</li>
+<li>custom shift types;</li>
+<li>repeating patterns;</li>
+<li>day notes;</li>
+<li>display preferences;</li>
+<li>reminder, backup and calendar preferences;</li>
+<li>pay rates and saved earnings reconciliation records if you use those features;</li>
+<li>standard and personal day-off settings.</li>
+</ul>
 <p>This local app data is stored in the app's private storage.</p>
-<h3>Data sent off the device</h3>
-<p><strong>RuStore build: nothing.</strong> It contains no networking code and no SDK that could transmit anything, and it does not hold the <code>INTERNET</code> permission. Skip to "Optional user-initiated actions" — those are the only ways data leaves the device, and each of them requires you to start it.</p>
+<h3 id="data-sent-off-the-device">Data sent off the device</h3>
+<p><strong>RuStore SDK-enabled build:</strong> Tracer sends crash and ANR reports, explicitly recorded non-fatal errors, and session statistics used to assess reliability and active installations. Technical fields include installation and session identifiers, app version/package/build, device model/manufacturer/Android version, connection and foreground/background status, process information, stack traces, and available memory/disk diagnostics. The SDK creates its own installation identifier; the app does not set an account or user ID.</p>
+<p>The app sanitizes explicitly recorded non-fatal exceptions: original messages, causes, suppressed failures and arbitrary descriptions are removed; technical code locations and approved static descriptions remain. Automatic fatal and ANR collection is separate. Fatal stack reports can include original exception messages and thread stacks. These automatic reports do not pass through the app's non-fatal sanitizer. The app does not attach schedules, notes, salary values, backups, screenshots, custom logs, memory dumps or disk contents to Tracer reports. Incidental data embedded in a fatal exception message cannot be categorically excluded; production report inspection and exception-message review remain release checks.</p>
+<p>RuStore Review and Updates SDKs include metrics/analytics modules and may transmit technical SDK usage events and identifiers. The review itself, rating and update delivery are handled by RuStore under its own terms and privacy policy. Completing the review dialog does not tell this app whether you submitted a rating. No application-level user identity is linked to a review.</p>
+<p>RuStore Pay retrieves subscription offers and handles Pro checkout. The app checks RuStore sign-in status and receives subscription information from the SDK, including the plan identifier, status and expiry date. The app uses this information to grant and restore Pro access. Verification can also run when the app opens and when background Pro features run. The app keeps purchase identifiers, payment tokens and Pro entitlement out of its logs and exported backups.</p>
+<p>Purchasing and restoring Pro uses your RuStore account. You enter payment details in the RuStore checkout or a payment provider's interface. The app does not request or store your card number or security code. The <a href="https://www.rustore.ru/help/legal/privacy-policy-users">RuStore User Privacy Policy</a> describes how RuStore processes purchase and payment information.</p>
+<p>Tracer's observed devices/sessions are not a count of people or proof that the app remains installed. Background process starts can contribute to session monitoring; lack of reports can also mean no launch or no connectivity. Reinstallation or using another device may create a separate unit.</p>
 <p><strong>Google Play build:</strong> the Android release build uses Firebase Crashlytics to send technical crash diagnostics to Google Firebase when the app crashes or when a non-fatal error is explicitly recorded by the app.</p>
 <p>This may include:</p>
-<ul><li>crash stack traces;</li><li>relevant app state at the time of the crash;</li><li>technical device metadata related to the crash;</li><li>Crashlytics installation identifiers required by the Firebase SDK.</li></ul>
-<p>The app does not use account login, profile sync, or cloud schedule storage.</p>
-<h2>Optional user-initiated actions</h2>
-<p>Some data leaves the app only when you explicitly choose to use a feature:</p>
-<ul><li>Calendar export: writes selected shifts into the device's system calendar.</li><li>Backup export or share: creates a JSON backup file that you choose where to save or share.</li><li>Report sharing: creates a text, image, or PDF output that you choose where to share.</li></ul>
-<p>These actions are initiated by you. The app does not silently upload your schedule data to our own servers.</p>
-<h2>Third-party services</h2>
-<h3>Firebase Crashlytics — Google Play build only</h3>
+<ul>
+<li>crash stack traces;</li>
+<li>relevant app state at the time of the crash;</li>
+<li>technical device metadata related to the crash;</li>
+<li>Crashlytics installation identifiers required by the Firebase SDK.</li>
+</ul>
+<p>You can plan your schedule without signing in. Schedule data is stored on your device.</p>
+<h2 id="optional-user-initiated-actions">Optional user-initiated actions</h2>
+<p>When you export data or enable automatic saving, you choose where the app can write your data:</p>
+<ul>
+<li>Calendar export: writes selected shifts into the device's system calendar.</li>
+<li>Backup export or share: creates a JSON backup file that you choose where to save or share.</li>
+<li>Report sharing: creates a text, image, or PDF output that you choose where to share.</li>
+<li>Automatic Pro backups save JSON files to the folder you select after you turn the feature on.</li>
+<li>Automatic Pro calendar sync updates shift entries in the calendar you select after you turn the feature on and grant the required Android permissions.</li>
+</ul>
+<p>Your selected folder or calendar may be provided by another service. If it syncs files or events, that service handles the data under its own policies. The app has no server for storing schedules.</p>
+<h2 id="third-party-services">Third-party services</h2>
+<h3 id="firebase-crashlytics-google-play-build-only">Firebase Crashlytics — Google Play build only</h3>
 <p>Used in Android release builds for crash reporting and crash diagnostics.</p>
-<ul><li>Provider: Google Firebase</li><li>Purpose: app stability and crash investigation</li><li>Present in: the Google Play build. <strong>Not present in the RuStore build.</strong></li><li>Public documentation:</li></ul>
-<p>- <a href="https://firebase.google.com/docs/android/play-data-disclosure">https://firebase.google.com/docs/android/play-data-disclosure</a> - <a href="https://firebase.google.com/support/privacy/">https://firebase.google.com/support/privacy/</a></p>
-<h3>Third-party services in the RuStore build</h3>
-<p>There are none in version 1.0.0. The app uses no analytics, no advertising, no crash reporting, no attribution, and no cloud storage of any kind, and it opens no network connections.</p>
-<p><strong>Planned change.</strong> A later version of the RuStore build will include advertising and an optional purchase that removes it. Advertising requires network access, so that version will hold the <code>INTERNET</code> permission and the statements above will no longer describe it. This policy and the RuStore data-safety declaration will both be updated before that version is published — not after.</p>
-<h3>Advertising and purchases</h3>
-<p>The first public release includes no advertising or billing SDKs, does not show ads, and does not offer purchases. Advertising and an optional ad-removal purchase are planned for a later version of the RuStore build only; see "Planned change" above. Both storefront release dependency graphs and merged manifests were verified on 2026-07-19; the package 17 source/dependency declarations were reviewed again on 2026-07-23. The final release candidate must repeat the artifact-level check before publication. If monetization is enabled in a future release, this policy and the Google Play Data Safety form must be reviewed before publication.</p>
-<h2>Permissions</h2>
+<ul>
+<li>Provider: Google Firebase</li>
+<li>Purpose: app stability and crash investigation</li>
+<li>Present in: the Google Play build. <strong>Not present in the RuStore build.</strong></li>
+<li>Public documentation:
+<ul>
+<li><a href="https://firebase.google.com/docs/android/play-data-disclosure">https://firebase.google.com/docs/android/play-data-disclosure</a></li>
+<li><a href="https://firebase.google.com/support/privacy/">https://firebase.google.com/support/privacy/</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="tracer-rustore-build-only">Tracer — RuStore build only</h3>
+<p>Used for crash and ANR diagnostics and aggregate statistics about reliability and session activity. The integration includes crash-reporting modules and the Tracer Light libraries required by RuStore Pay. The app has heap dump collection, profiling and native crash reporting disabled.</p>
+<ul>
+<li><a href="https://apptracer.ru/doc/android/quick-start/">Android configuration</a></li>
+<li><a href="https://apptracer.ru/doc/android/crash-report/">Crash, ANR and crash-free monitoring</a></li>
+<li><a href="https://apptracer.ru/license/">Service terms</a></li>
+</ul>
+<h3 id="rustore-review-and-updates-rustore-build-only">RuStore Review and Updates — RuStore build only</h3>
+<p>Used for occasional review requests and optional update downloads and installation. Included RuStore analytics modules may send technical events and identifiers.</p>
+<ul>
+<li><a href="https://www.rustore.ru/help/sdk/reviews-ratings">Review SDK</a></li>
+<li><a href="https://www.rustore.ru/help/sdk/updates">Updates SDK</a></li>
+</ul>
+<h3 id="purchases-and-advertising">Purchases and advertising</h3>
+<p>The RuStore build uses RuStore Pay to purchase and restore Pro. The Google Play build does not offer in-app purchases. Both builds are ad-free. <a href="https://www.rustore.ru/help/sdk/pay/kotlin-java/11-2-0">RuStore Pay SDK</a> · <a href="https://www.rustore.ru/help/users/purchases-and-returns/subscription-management">Manage RuStore subscriptions</a></p>
+<h2 id="permissions">Permissions</h2>
 <p>The app may request the following Android permissions when you use the related feature:</p>
-<table><thead><tr><th>Permission</th><th>Purpose</th></tr></thead><tbody><tr><td><code>POST_NOTIFICATIONS</code></td><td>To show reminder notifications</td></tr><tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>To schedule precise shift reminders</td></tr><tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>To restore reminders after reboot, time change, or app update</td></tr><tr><td><code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code></td><td>To export shifts into the system calendar</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST_NOTIFICATIONS</code></td>
+<td>To show reminder notifications</td>
+</tr>
+<tr>
+<td><code>SCHEDULE_EXACT_ALARM</code></td>
+<td>To schedule precise shift reminders</td>
+</tr>
+<tr>
+<td><code>RECEIVE_BOOT_COMPLETED</code></td>
+<td>To restore reminders after reboot, time change, or app update</td>
+</tr>
+<tr>
+<td><code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code></td>
+<td>To export shifts and update entries in your chosen calendar</td>
+</tr>
+</tbody>
+</table>
 <p>The app requests runtime permissions only when the related feature is used.</p>
-<p>The Google Play build additionally holds <code>INTERNET</code>, which the Firebase SDK adds to the manifest. It is an install-time permission, so it is not shown as a prompt. The RuStore build does not hold it.</p>
-<h2>Data retention and deletion</h2>
-<h3>Local app data</h3>
+<p>Both builds hold <code>INTERNET</code>; RuStore SDKs and Tracer also use <code>ACCESS_NETWORK_STATE</code>. These are normal install-time permissions and do not display a runtime prompt. Network permission does not grant access to calendar or schedule data.</p>
+<h2 id="data-retention-and-deletion">Data retention and deletion</h2>
+<h3 id="local-app-data">Local app data</h3>
 <p>Your local schedule data remains on your device until you:</p>
-<ul><li>delete it inside the app;</li><li>clear the app's storage in Android settings; or</li><li>uninstall the app.</li></ul>
-<h3>Crash diagnostics</h3>
+<ul>
+<li>delete it inside the app;</li>
+<li>clear the app's storage in Android settings; or</li>
+<li>uninstall the app.</li>
+</ul>
+<h3 id="crash-diagnostics">Crash diagnostics</h3>
 <p>Google Play build: crash diagnostics sent to Firebase Crashlytics are retained and processed according to Google's Firebase service practices and retention controls.</p>
-<p>RuStore build: no crash diagnostics are collected or sent, so there is nothing to retain or delete.</p>
-<p>Because the app does not provide accounts or cloud schedule storage, there is no server-side account record for you to delete.</p>
-<h3>How to request data deletion</h3>
-<p>Your schedule data is under your direct control — to delete it, use any of the three ways listed above under "Local app data"; no request to us is needed.</p>
-<p>To request deletion of crash diagnostics (Google Play build only):</p>
-<p>1. Write to <strong>workscheduleplanner@outlook.com</strong> from any email address, with a subject like "Data deletion request". 2. If you know it, include the approximate date range when you used the app; no account details exist or are required. 3. We will process the request and confirm by reply.</p>
-<p>Retention if you do nothing: Firebase Crashlytics retains crash reports for 90 days, after which they are deleted automatically. The RuStore build collects nothing, so there is nothing to request.</p>
-<h2>Security practices</h2>
-<ul><li>Local schedule data is stored in the app's private storage area.</li><li>Backup, sharing, and calendar export happen only when you trigger them.</li><li>Google Play build: Firebase states that collected Firebase SDK data is encrypted in transit using HTTPS.</li><li>RuStore build: there is no transit to secure — the build has no network permission.</li></ul>
-<h2>Children's privacy</h2>
+<p>RuStore SDK-enabled build: Tracer documentation describes a 90-day event retention window. RuStore SDK telemetry is processed under the provider's service practices; this app does not impose or promise a separate retention period. Uninstalling the app removes local app data but does not immediately erase already transmitted provider records.</p>
+<p>The app stores your schedule on your device. The store handles its own records separately, including RuStore purchase history.</p>
+<h3 id="how-to-request-data-deletion">How to request data deletion</h3>
+<p>Your schedule data is under your direct control — to delete it, use any of the three ways listed above under &quot;Local app data&quot;; no request to us is needed.</p>
+<p>To request deletion of app-controlled crash diagnostics:</p>
+<ol>
+<li>Write to <strong><a href="mailto:workscheduleplanner@outlook.com">workscheduleplanner@outlook.com</a></strong> from any email address, with a subject like &quot;Data deletion request&quot;.</li>
+<li>If you know it, include the approximate date range when you used the app; no account details exist or are required.</li>
+<li>We will assess the request and respond. Because the app has no account and does not attach your name or email as a diagnostic user identity, identifying an individual report may require additional technical information; a date range alone may not identify your installation.</li>
+</ol>
+<p>Retention and deletion follow the relevant provider's policies. For RuStore account data, purchase history, reviews and store telemetry, use RuStore's controls and support. Deleting app data does not cancel your subscription or delete the store's payment history.</p>
+<h2 id="security-practices">Security practices</h2>
+<ul>
+<li>Local schedule data is stored in the app's private storage area.</li>
+<li>You start manual sharing and exports. Automatic backups and calendar updates run after you enable the feature and choose a folder or calendar.</li>
+<li>Google Play build: Firebase states that collected Firebase SDK data is encrypted in transit using HTTPS.</li>
+<li>The RuStore build sends technical telemetry to the services described above.</li>
+</ul>
+<h2 id="childrens-privacy">Children's privacy</h2>
 <p>The app is not directed to children under 13 and is not designed to knowingly collect children's personal data.</p>
-<h2>Changes to this policy</h2>
-<p>We may update this Privacy Policy when the app's data practices change. The current version is identified by the "Last updated" date above.</p>
-<h2>Contact</h2>
-<p>For privacy questions or deletion requests related to app-controlled data handling: workscheduleplanner@outlook.com</p>
+<h2 id="changes-to-this-policy">Changes to this policy</h2>
+<p>We may update this Privacy Policy when the app's data practices change. The current version is identified by the &quot;Last updated&quot; date above.</p>
+<h2 id="contact">Contact</h2>
+<p>For privacy questions or deletion requests related to app-controlled data handling: <a href="mailto:workscheduleplanner@outlook.com">workscheduleplanner@outlook.com</a></p>
 </section>
 <hr>
 <section id="ru" lang="ru">
-<h1>Политика конфиденциальности — Work Schedule Planner</h1>
-<p>Дата обновления: 2026-08-17</p>
-<h2>К какой сборке это относится</h2>
-<p>С 2026-08-14 две витринные сборки различаются в одном отношении, важном для этой политики, поэтому различие названо в начале, а не в сноске.</p>
-<table><thead><tr><th></th><th>Сборка Google Play</th><th>Сборка RuStore</th></tr></thead><tbody><tr><td>Firebase Crashlytics</td><td>да, в release-сборках</td><td><strong>отсутствует полностью</strong></td></tr><tr><td>Разрешение <code>android.permission.INTERNET</code></td><td>запрашивается (SDK Firebase)</td><td><strong>не запрашивается</strong></td></tr><tr><td>Данные, покидающие устройство без вашего действия</td><td>диагностика сбоев</td><td><strong>никакие</strong></td></tr></tbody></table>
-<p>Сборка для RuStore не содержит SDK Firebase — он не отключён и не «выключен настройкой», его там нет. Без разрешения <code>INTERNET</code> сборка не может открыть сетевое соединение, даже если бы какой-то будущий код попытался. Это обеспечивается сборочным гейтом (<code>verifyRustoreReleaseOffline</code>), который читает собранный артефакт и отказывается выпускать релиз, в котором появляется любой класс Firebase, сетевой адрес или разрешение <code>INTERNET</code>.</p>
-<p>Всё, что ниже сказано о Firebase Crashlytics, относится <strong>только к сборке Google Play</strong>.</p>
-<h2>Кратко</h2>
-<p>Work Schedule Planner — планировщик смен, хранящий данные локально. Ваш график, заметки, настройки и связанные данные планирования хранятся на вашем устройстве. Сборка Google Play дополнительно использует Firebase Crashlytics в release-сборках Android для получения технической диагностики сбоев, которая помогает улучшать стабильность приложения; сборка RuStore не содержит отчётности о сбоях и не имеет доступа к сети.</p>
-<h2>Какие данные мы обрабатываем</h2>
-<h3>Данные, хранящиеся на устройстве</h3>
+<h1 id="work-schedule-planner">Политика конфиденциальности — Work Schedule Planner</h1>
+<p>Дата обновления: 2026-11-28</p>
+<p>Эта редакция описывает приложение начиная с версии 1.1.0. В сборке RuStore 1.1.0 доступна подписка Pro через RuStore Pay.</p>
+<h2 id="section">К какой сборке это относится</h2>
+<p>Обе сборки хранят данные планирования локально; диагностические и магазинные интеграции различаются.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Сборка Google Play</th>
+<th>Сборка RuStore с SDK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firebase Crashlytics</td>
+<td>присутствует в release</td>
+<td>отсутствует</td>
+</tr>
+<tr>
+<td>Tracer</td>
+<td>отсутствует</td>
+<td>диагностика сбоев, ANR и сеансов в настроенном release</td>
+</tr>
+<tr>
+<td>SDK RuStore Review / Updates</td>
+<td>отсутствуют</td>
+<td>присутствуют, включая транзитивные metrics/analytics</td>
+</tr>
+<tr>
+<td>RuStore Pay</td>
+<td>отсутствует</td>
+<td>оформление и проверка подписки Pro</td>
+</tr>
+<tr>
+<td><code>android.permission.INTERNET</code></td>
+<td>есть</td>
+<td>есть</td>
+</tr>
+</tbody>
+</table>
+<p>Расписание, заметки и напоминания работают без сети. Для оформления подписки и подтверждения доступа к Pro может понадобиться подключение к RuStore.</p>
+<h2 id="section-1">Кратко</h2>
+<p>Work Schedule Planner — планировщик смен, хранящий данные локально. Ваш график, заметки, настройки и связанные данные планирования хранятся на вашем устройстве. Для диагностики сборка Google Play использует Firebase Crashlytics, а сборка RuStore использует Tracer. Отзывы, обновления и подписка Pro в сборке RuStore работают через сервисы магазина. Собственных учётных записей и облачного хранилища графиков у приложения нет.</p>
+<h2 id="section-2">Какие данные мы обрабатываем</h2>
+<h3 id="section-3">Данные, хранящиеся на устройстве</h3>
 <p>Приложение хранит локально на вашем устройстве:</p>
-<ul><li>графики смен;</li><li>пользовательские типы смен;</li><li>повторяющиеся циклы;</li><li>заметки к дням;</li><li>настройки отображения;</li><li>настройки напоминаний;</li><li>стандартные и личные выходные.</li></ul>
+<ul>
+<li>графики смен;</li>
+<li>пользовательские типы смен;</li>
+<li>повторяющиеся циклы;</li>
+<li>заметки к дням;</li>
+<li>настройки отображения;</li>
+<li>настройки напоминаний, резервного копирования и календаря;</li>
+<li>сведения о ставках и сохранённые записи сверки заработка, если вы используете эти функции;</li>
+<li>стандартные и личные выходные.</li>
+</ul>
 <p>Эти данные хранятся в закрытом хранилище приложения.</p>
-<h3>Данные, покидающие устройство</h3>
-<p><strong>Сборка RuStore: никакие.</strong> В ней нет сетевого кода и нет SDK, способного что-либо передать, и у неё нет разрешения <code>INTERNET</code>. Переходите к разделу «Действия по вашей инициативе» — это единственные способы, которыми данные покидают устройство, и каждый из них запускаете вы.</p>
+<h3 id="section-4">Данные, покидающие устройство</h3>
+<p><strong>Сборка RuStore с SDK:</strong> Tracer отправляет отчёты о сбоях и ANR, явно зарегистрированных обработанных ошибках и статистику сеансов для оценки стабильности и активной аудитории. Технические поля включают идентификаторы установки и сеанса, версию/пакет/сборку приложения, модель/производителя/версию Android, соединение и состояние foreground/background, сведения о процессе, стеки вызовов и доступную память/место. SDK создаёт собственный идентификатор установки; приложение не задаёт account/user ID.</p>
+<p>Приложение очищает явно зарегистрированные non-fatal исключения: удаляет исходные сообщения, причины, suppressed ошибки и произвольные описания; сохраняет технические места кода и разрешённые статические описания. Автоматический сбор fatal/ANR работает отдельно. Отчёты fatal могут содержать исходные сообщения исключений и стеки потоков и не проходят через non-fatal фильтр приложения. Приложение не прикладывает графики, заметки, зарплаты, резервные копии, снимки экрана, пользовательские логи, дампы памяти и содержимое диска к отчётам Tracer. Категорически исключить случайные данные внутри сообщения fatal-исключения нельзя; просмотр реальных отчётов и проверка сообщений исключений остаются релизными проверками.</p>
+<p>SDK RuStore Review и Updates включают metrics/analytics и могут передавать технические события использования SDK и идентификаторы. Отзыв, оценка и доставка обновления обрабатываются RuStore по его условиям и политике. Завершение диалога отзыва не сообщает приложению, отправили ли вы оценку. Приложение не связывает отзыв с собственной учётной записью пользователя.</p>
+<p>RuStore Pay получает информацию из каталога подписок и обрабатывает оформление Pro. Приложение проверяет статус входа в RuStore и получает сведения о покупке из SDK, включая идентификатор тарифа, статус и дату окончания подписки. Они используются для предоставления и восстановления доступа Pro. При открытии приложения и в работе фоновых функций Pro проверка может выполняться автоматически. Идентификаторы покупок, платёжные токены и право доступа Pro не записываются приложением в журналы и не входят в экспортируемую резервную копию.</p>
+<p>Для покупки и восстановления применяется учётная запись RuStore. Реквизиты оплаты вводятся в платёжном интерфейсе RuStore или его платёжного партнёра. Приложение не запрашивает и не хранит номер карты и код безопасности. Обработку данных покупок и платежей в сервисе описывает <a href="https://www.rustore.ru/help/legal/privacy-policy-users">политика конфиденциальности пользователей RuStore</a>.</p>
+<p>Наблюдаемые Tracer устройства/сеансы — не число людей и не доказательство сохранённой установки. Фоновые старты процесса могут попадать в мониторинг сеансов; отсутствие отчётов может означать отсутствие запуска или сети. Переустановка и другое устройство могут учитываться отдельно.</p>
 <p><strong>Сборка Google Play:</strong> release-сборка Android использует Firebase Crashlytics для отправки технической диагностики в Google Firebase при сбое приложения или при явной записи нефатальной ошибки приложением.</p>
 <p>Это может включать:</p>
-<ul><li>трассировки стека сбоя;</li><li>относящееся к сбою состояние приложения;</li><li>технические метаданные устройства, связанные со сбоем;</li><li>установочные идентификаторы Crashlytics, требуемые SDK Firebase.</li></ul>
-<p>Приложение не использует вход в учётную запись, синхронизацию профиля и облачное хранение графика.</p>
-<h2>Действия по вашей инициативе</h2>
-<p>Некоторые данные покидают приложение только тогда, когда вы явно используете функцию:</p>
-<ul><li>Экспорт в календарь: записывает выбранные смены в системный календарь устройства.</li><li>Экспорт или отправка резервной копии: создаёт JSON-файл, место сохранения или отправки которого выбираете вы.</li><li>Отправка отчёта: создаёт текст, изображение или PDF, получателя которых выбираете вы.</li></ul>
-<p>Эти действия инициируете вы. Приложение не выгружает ваш график на наши серверы — их не существует.</p>
-<h2>Сторонние сервисы</h2>
-<h3>Firebase Crashlytics — только сборка Google Play</h3>
+<ul>
+<li>трассировки стека сбоя;</li>
+<li>относящееся к сбою состояние приложения;</li>
+<li>технические метаданные устройства, связанные со сбоем;</li>
+<li>установочные идентификаторы Crashlytics, требуемые SDK Firebase.</li>
+</ul>
+<p>Для планирования графика вход в учётную запись не требуется. Данные графика хранятся на устройстве.</p>
+<h2 id="section-5">Действия по вашей инициативе</h2>
+<p>При ручном экспорте или включении автоматического сохранения вы определяете, куда приложение может записывать данные:</p>
+<ul>
+<li>Экспорт в календарь: записывает выбранные смены в системный календарь устройства.</li>
+<li>Экспорт или отправка резервной копии: создаёт JSON-файл, место сохранения или отправки которого выбираете вы.</li>
+<li>Отправка отчёта: создаёт текст, изображение или PDF, получателя которых выбираете вы.</li>
+<li>Автоматические копии Pro после включения сохраняют JSON-файлы в выбранную вами папку.</li>
+<li>Автосинхронизация Pro после включения обновляет записи смен в выбранном вами календаре при наличии разрешений Android.</li>
+</ul>
+<p>Выбранная папка или календарь могут обслуживаться сторонним сервисом. Если он синхронизирует файлы или события, эти данные обрабатываются по правилам этого сервиса. У приложения нет собственного сервера для хранения графиков.</p>
+<h2 id="section-6">Сторонние сервисы</h2>
+<h3 id="firebase-crashlytics-google-play">Firebase Crashlytics — только сборка Google Play</h3>
 <p>Используется в release-сборках Android для отчётов о сбоях и их диагностики.</p>
-<ul><li>Поставщик: Google Firebase</li><li>Назначение: стабильность приложения и расследование сбоев</li><li>Присутствует: в сборке Google Play. <strong>В сборке RuStore отсутствует.</strong></li><li>Публичная документация:</li></ul>
-<p>- <a href="https://firebase.google.com/docs/android/play-data-disclosure">https://firebase.google.com/docs/android/play-data-disclosure</a> - <a href="https://firebase.google.com/support/privacy/">https://firebase.google.com/support/privacy/</a></p>
-<h3>Сторонние сервисы в сборке RuStore</h3>
-<p>В версии 1.0.0 их нет. Приложение не использует аналитику, рекламу, отчётность о сбоях, атрибуцию и какое-либо облачное хранение и не открывает сетевых соединений.</p>
-<p><strong>Планируемое изменение.</strong> В более поздней версии сборки для RuStore появятся реклама и необязательная покупка, отключающая её. Рекламе нужен доступ к сети, поэтому у той версии будет разрешение <code>INTERNET</code>, и сказанное выше перестанет её описывать. Эта политика и декларация данных в консоли RuStore будут обновлены до публикации такой версии, а не после.</p>
-<h3>Реклама и покупки</h3>
-<p>Первый публичный выпуск не содержит рекламных и платёжных SDK, не показывает рекламу и не предлагает покупок. Реклама и необязательная покупка её отключения планируются только в более поздней версии сборки для RuStore — см. «Планируемое изменение» выше. Если в будущем выпуске появится монетизация, эта политика и форма Google Play Data Safety будут пересмотрены до публикации.</p>
-<h2>Разрешения</h2>
+<ul>
+<li>Поставщик: Google Firebase</li>
+<li>Назначение: стабильность приложения и расследование сбоев</li>
+<li>Присутствует: в сборке Google Play. <strong>В сборке RuStore отсутствует.</strong></li>
+<li>Публичная документация:
+<ul>
+<li><a href="https://firebase.google.com/docs/android/play-data-disclosure">https://firebase.google.com/docs/android/play-data-disclosure</a></li>
+<li><a href="https://firebase.google.com/support/privacy/">https://firebase.google.com/support/privacy/</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="tracer-rustore">Tracer — только RuStore</h3>
+<p>Используется для диагностики сбоев, ANR и агрегированной статистики стабильности и активности сеансов. Интеграция включает модули отчётов о сбоях и библиотеки Tracer Light, необходимые RuStore Pay. Сбор дампов памяти, профилирование и отчётность о нативных сбоях в приложении отключены.</p>
+<ul>
+<li><a href="https://apptracer.ru/doc/android/quick-start/">Конфигурация Android</a></li>
+<li><a href="https://apptracer.ru/doc/android/crash-report/">Сбои, ANR и crash-free</a></li>
+<li><a href="https://apptracer.ru/license/">Условия сервиса</a></li>
+</ul>
+<h3 id="rustore-review-updates-rustore">RuStore Review и Updates — только RuStore</h3>
+<p>Используются для редкого запроса отзыва и необязательной загрузки и установки обновления. Встроенные модули аналитики RuStore могут передавать технические события и идентификаторы.</p>
+<ul>
+<li><a href="https://www.rustore.ru/help/sdk/reviews-ratings">SDK отзывов</a></li>
+<li><a href="https://www.rustore.ru/help/sdk/updates">SDK обновлений</a></li>
+</ul>
+<h3 id="section-7">Покупки и реклама</h3>
+<p>Покупка и восстановление Pro доступны через RuStore Pay в сборке RuStore. В сборке Google Play покупки не подключены. Рекламы нет в обеих сборках. <a href="https://www.rustore.ru/help/sdk/pay/kotlin-java/11-2-0">RuStore Pay SDK</a> · <a href="https://www.rustore.ru/help/users/purchases-and-returns/subscription-management">Управление подписками RuStore</a></p>
+<h2 id="section-8">Разрешения</h2>
 <p>Приложение может запрашивать следующие разрешения Android при использовании соответствующей функции:</p>
-<table><thead><tr><th>Разрешение</th><th>Назначение</th></tr></thead><tbody><tr><td><code>POST_NOTIFICATIONS</code></td><td>Показывать напоминания</td></tr><tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Планировать точные напоминания о сменах</td></tr><tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Восстанавливать напоминания после перезагрузки, смены времени или обновления приложения</td></tr><tr><td><code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code></td><td>Экспортировать смены в системный календарь</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Разрешение</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST_NOTIFICATIONS</code></td>
+<td>Показывать напоминания</td>
+</tr>
+<tr>
+<td><code>SCHEDULE_EXACT_ALARM</code></td>
+<td>Планировать точные напоминания о сменах</td>
+</tr>
+<tr>
+<td><code>RECEIVE_BOOT_COMPLETED</code></td>
+<td>Восстанавливать напоминания после перезагрузки, смены времени или обновления приложения</td>
+</tr>
+<tr>
+<td><code>READ_CALENDAR</code> / <code>WRITE_CALENDAR</code></td>
+<td>Экспортировать смены и обновлять записи в выбранном календаре</td>
+</tr>
+</tbody>
+</table>
 <p>Runtime-разрешения запрашиваются только при использовании соответствующей функции.</p>
-<p>Сборка Google Play дополнительно имеет разрешение <code>INTERNET</code>, которое добавляет в манифест SDK Firebase. Это разрешение времени установки, поэтому оно не показывается как запрос. Сборка RuStore его не имеет.</p>
-<h2>Хранение и удаление данных</h2>
-<h3>Локальные данные приложения</h3>
+<p>Обе сборки имеют <code>INTERNET</code>; SDK RuStore и Tracer также используют <code>ACCESS_NETWORK_STATE</code>. Это обычные разрешения времени установки, без runtime-диалога. Сетевое разрешение не даёт доступа к календарю или данным графика.</p>
+<h2 id="section-9">Хранение и удаление данных</h2>
+<h3 id="section-10">Локальные данные приложения</h3>
 <p>Ваши локальные данные остаются на устройстве, пока вы:</p>
-<ul><li>не удалите их внутри приложения;</li><li>не очистите хранилище приложения в настройках Android; или</li><li>не удалите приложение.</li></ul>
-<h3>Диагностика сбоев</h3>
+<ul>
+<li>не удалите их внутри приложения;</li>
+<li>не очистите хранилище приложения в настройках Android; или</li>
+<li>не удалите приложение.</li>
+</ul>
+<h3 id="section-11">Диагностика сбоев</h3>
 <p>Сборка Google Play: диагностика, отправленная в Firebase Crashlytics, хранится и обрабатывается в соответствии с практиками и настройками хранения сервиса Google Firebase.</p>
-<p>Сборка RuStore: диагностика сбоев не собирается и не отправляется, поэтому хранить и удалять нечего.</p>
-<p>Поскольку в приложении нет учётных записей и облачного хранения графика, серверной записи, которую можно было бы удалить, не существует.</p>
-<h3>Как запросить удаление данных</h3>
+<p>Сборка RuStore с SDK: документация Tracer описывает хранение событий за последние 90 дней. Телеметрия SDK RuStore обрабатывается по правилам провайдера; приложение не устанавливает и не обещает отдельный срок хранения. Удаление приложения удаляет локальные данные, но не стирает немедленно ранее переданные записи провайдеров.</p>
+<p>Приложение хранит график на устройстве. Данные магазина, включая историю покупок RuStore, обрабатываются этим сервисом отдельно.</p>
+<h3 id="section-12">Как запросить удаление данных</h3>
 <p>Данные графика находятся под вашим прямым контролем — для их удаления используйте любой из трёх способов из раздела «Локальные данные приложения» выше; запрос нам не нужен.</p>
-<p>Чтобы запросить удаление диагностики сбоев (только сборка Google Play):</p>
-<p>1. Напишите на <strong>workscheduleplanner@outlook.com</strong> с любого адреса, тема — например, «Запрос на удаление данных». 2. Если помните, укажите примерный период использования приложения; учётных записей не существует, и никакие данные аккаунта не требуются. 3. Мы обработаем запрос и подтвердим ответным письмом.</p>
-<p>Если ничего не делать: Firebase Crashlytics хранит отчёты о сбоях 90 дней, после чего они удаляются автоматически. Сборка RuStore ничего не собирает — запрашивать нечего.</p>
-<h2>Безопасность</h2>
-<ul><li>Локальные данные хранятся в закрытом хранилище приложения.</li><li>Резервные копии, отправка и экспорт в календарь происходят только по вашей команде.</li><li>Сборка Google Play: по заявлению Firebase, собираемые SDK данные шифруются при передаче по HTTPS.</li><li>Сборка RuStore: защищать передачу не требуется — у сборки нет сетевого разрешения.</li></ul>
-<h2>Конфиденциальность детей</h2>
+<p>Чтобы запросить удаление диагностики сбоев, находящейся под управлением приложения:</p>
+<ol>
+<li>Напишите на <strong><a href="mailto:workscheduleplanner@outlook.com">workscheduleplanner@outlook.com</a></strong> с любого адреса, тема — например, «Запрос на удаление данных».</li>
+<li>Если помните, укажите примерный период использования приложения; учётных записей не существует, и никакие данные аккаунта не требуются.</li>
+<li>Мы рассмотрим запрос и ответим. В приложении нет аккаунта, а имя или email не задаются как диагностическая user identity; для поиска конкретного отчёта может потребоваться дополнительная техническая информация. Одного периода использования может быть недостаточно для определения установки.</li>
+</ol>
+<p>Сроки хранения и удаление зависят от правил соответствующего сервиса. Для данных учётной записи RuStore, истории покупок, отзывов и магазинной телеметрии используйте средства и поддержку RuStore. Удаление данных приложения не отменяет подписку и не удаляет историю платежей в магазине.</p>
+<h2 id="section-13">Безопасность</h2>
+<ul>
+<li>Локальные данные хранятся в закрытом хранилище приложения.</li>
+<li>Ручную отправку и экспорт запускаете вы. Автоматические копии и обновление календаря работают после включения и выбора папки или календаря.</li>
+<li>Сборка Google Play: по заявлению Firebase, собираемые SDK данные шифруются при передаче по HTTPS.</li>
+<li>Сборка RuStore передаёт техническую телеметрию сервисам, перечисленным выше.</li>
+</ul>
+<h2 id="section-14">Конфиденциальность детей</h2>
 <p>Приложение не адресовано детям младше 13 лет и не предназначено для сознательного сбора их персональных данных.</p>
-<h2>Изменения политики</h2>
+<h2 id="section-15">Изменения политики</h2>
 <p>Мы можем обновлять эту политику при изменении практик обработки данных. Актуальная версия определяется датой обновления выше.</p>
-<h2>Контакт</h2>
-<p>По вопросам конфиденциальности и запросам на удаление данных, находящихся под управлением приложения: workscheduleplanner@outlook.com</p>
+<h2 id="section-16">Контакт</h2>
+<p>По вопросам конфиденциальности и запросам на удаление данных, находящихся под управлением приложения: <a href="mailto:workscheduleplanner@outlook.com">workscheduleplanner@outlook.com</a></p>
 </section>
 </main>
 </body>
